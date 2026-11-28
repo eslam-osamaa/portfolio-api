@@ -13,6 +13,8 @@ Used by:
 | POST | `/api/login` | password in JSON body | Returns a signed 7 day bearer token |
 | POST/PUT/DELETE | `/api/projects` | `Authorization: Bearer <token>` | Add, edit (`?id=`), delete (`?id=`) |
 | POST | `/api/projects?reorder=1` | bearer | Body `{ "ids": [...] }` |
+| GET | `/api/courses`, `/api/experience` | none | List courses / previous experience |
+| POST/PUT/DELETE | `/api/courses`, `/api/experience` | bearer | Add, edit (`?id=`), delete (`?id=`); `POST ?reorder=1` with `{ids}` |
 | GET | `/api/skills` | none | List skills (defaults until first edit) |
 | POST/PUT/DELETE | `/api/skills` | bearer | Add `{name}`, edit (`?id=`), delete (`?id=`) |
 | GET | `/api/profile` | none | `{ photo }` (data URL), empty means use the default photo |
