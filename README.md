@@ -3,7 +3,7 @@
 Backend for my portfolio. Cloudflare Pages Functions plus one KV namespace. No front end.
 
 Used by:
-- `portfolio-site` (public site) reads `GET /api/projects`
+- `portfolio-site` (public site) reads `GET /api/projects`, `/api/skills`, `/api/profile`
 - `portfolio-admin` (dashboard) logs in and edits projects
 
 ## Endpoints
@@ -13,6 +13,10 @@ Used by:
 | POST | `/api/login` | password in JSON body | Returns a signed 7 day bearer token |
 | POST/PUT/DELETE | `/api/projects` | `Authorization: Bearer <token>` | Add, edit (`?id=`), delete (`?id=`) |
 | POST | `/api/projects?reorder=1` | bearer | Body `{ "ids": [...] }` |
+| GET | `/api/skills` | none | List skills (defaults until first edit) |
+| POST/PUT/DELETE | `/api/skills` | bearer | Add `{name}`, edit (`?id=`), delete (`?id=`) |
+| GET | `/api/profile` | none | `{ photo }` (data URL), empty means use the default photo |
+| PUT/DELETE | `/api/profile` | bearer | Set `{photo}` or reset to the default |
 
 ## Setup
 1. Create a KV namespace and put its id in `wrangler.toml` (binding name `PROJECTS`).
