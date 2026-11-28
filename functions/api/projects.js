@@ -3,10 +3,10 @@ const KEY='projects';
 async function load(env){return JSON.parse(await env.PROJECTS.get(KEY)||'[]')}
 function clean(b){
  const title=String(b.title||'').trim().slice(0,120);if(!title)return {error:'Title is required'};
- const live=URLOK(String(b.liveUrl||'').trim()),li=URLOK(String(b.linkedinUrl||'').trim());
- if(live===null)return {error:'Live link must start with http(s)://'};if(li===null)return {error:'LinkedIn link must start with http(s)://'};
+ const live=URLOK(String(b.liveUrl||'').trim()),li=URLOK(String(b.linkedinUrl||'').trim()),gh=URLOK(String(b.githubUrl||'').trim());
+ if(live===null)return {error:'Live link must start with http(s)://'};if(li===null)return {error:'LinkedIn link must start with http(s)://'};if(gh===null)return {error:'GitHub link must start with http(s)://'};
  let th=b.thumbnail||null;if(th&&(typeof th!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(th)||th.length>400000))return {error:'Thumbnail invalid or too big'};
- return {v:{title,description:String(b.description||'').trim().slice(0,600),tags:(Array.isArray(b.tags)?b.tags:[]).map(t=>String(t).trim().slice(0,30)).filter(Boolean).slice(0,8),liveUrl:live,linkedinUrl:li,thumbnail:th}}}
+ return {v:{title,description:String(b.description||'').trim().slice(0,600),tags:(Array.isArray(b.tags)?b.tags:[]).map(t=>String(t).trim().slice(0,30)).filter(Boolean).slice(0,8),liveUrl:live,linkedinUrl:li,githubUrl:gh,thumbnail:th}}}
 export async function onRequestGet({request,env}){
  const u=new URL(request.url);
  if(u.searchParams.get('auth')){return (await isAuthed(request,env))?json({ok:true}):json({error:'auth'},401)}
