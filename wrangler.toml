@@ -1,0 +1,8 @@
+name = "eslam-osama-api"
+pages_build_output_dir = "public"
+compatibility_date = "2024-11-01"
+
+# Create a KV namespace and put its id here (ids are not secrets).
+[[kv_namespaces]]
+binding = "PROJECTS"
+id = "184f83313c8e48fea94c1178c4eeb4ed"
